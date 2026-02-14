@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mahnoor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Love+Ya+Like+A+Sister&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff85a2;
+            --dark-pink: #d90429;
+            --light-pink: #ffe5ec;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--light-pink);
+            background-image: url('https://tse4.mm.bing.net/th/id/OIP.GCGnQyRF9v6Pg7DHjtg6AgHaNI?pid=Api&h=220&P=0');
+            background-blend-mode: multiply;
+            background-size: cover;
+            background-attachment: fixed;
+            overflow-x: hidden;
+            text-align: center;
+            font-family: 'Love Ya Like A Sister', cursive;
+        }
+
+        /* Moving Background Decorations */
+        .decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(20deg); }
+        }
+
+        /* Page 1 */
+        #page1 {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .main-title {
+            font-size: 6rem;
+            color: var(--dark-pink);
+            font-family: 'Great Vibes', cursive;
+            margin: 0;
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .sub-title {
+            font-size: 2.5rem;
+            color: #444;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .btn {
+            padding: 15px 45px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Love Ya Like A Sister', cursive;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn { background: var(--dark-pink); color: white; z-index: 9999; }
+        #noBtn { background: #ff4d6d; color: white; position: relative; }
+
+        /* Page 2 */
+        #page2 {
+            display: none;
+            padding: 50px 20px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            min-height: 100vh;
+        }
+
+        .couple-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 30px;
+            border: 10px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .floating-text {
+            position: fixed;
+            color: var(--dark-pink);
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 100;
+            animation: popUp 4s linear forwards;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0); opacity: 0; }
+            20% { opacity: 1; transform: scale(1.2); }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Gifts & Modals */
+        .gift-container { display: flex; justify-content: center; gap: 20px; margin-top: 40px; }
+        .gift-box {
+            background: var(--dark-pink);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            border: 3px solid #fff;
+        }
+        .gift-box:hover { transform: translateY(-10px) rotate(5deg); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            width: 85%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 10000;
+            border: 5px solid var(--pink);
+            text-align: left;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="decorations"></div>
+
+    <div id="page1">
+        <h1 class="main-title">MAHNOOR</h1>
+        <h2 class="sub-title">Will you be my valentine?</h2>
+        <div class="btn-container">
+            <button class="btn" id="yesBtn" onclick="handleYes()">Yes</button>
+            <button class="btn" id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div id="page2">
+        <img src="https://wallpapers.com/images/hd/cute-aesthetic-couple-pictures-yw82jaimmb8dr14e.jpg" alt="Couple" class="couple-img">
+        <h1 style="color: var(--dark-pink); font-family: 'Great Vibes', cursive; font-size: 3rem;">I know you'll be mine...❤️</h1>
+        
+        <div class="gift-container">
+            <div class="gift-box" onclick="openGift(1)">🎁 Gift 1</div>
+            <div class="gift-box" onclick="openGift(2)">🎁 Gift 2</div>
+            <div class="gift-box" onclick="openGift(3)">🎁 Gift 3</div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeModal()"></div>
+    <div class="modal" id="giftModal">
+        <div id="modalContent" style="white-space: pre-line;"></div>
+        <button onclick="closeModal()" style="display:block; margin:20px auto; padding:10px 30px; border-radius:20px; border:none; background:var(--dark-pink); color:white; font-family:inherit; cursor:pointer;">Close ❤️</button>
+    </div>
+
+    <script>
+        // Decor Generator (Hearts, Balloons, Fireworks)
+        const decorItems = ['❤️', '🎈', '💖', '✨', '🌸', '🌹'];
+        function createDecor() {
+            const container = document.getElementById('decorations');
+            for(let i=0; i<30; i++) {
+                const span = document.createElement('span');
+                span.className = 'decor';
+                span.innerText = decorItems[Math.floor(Math.random() * decorItems.length)];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.top = Math.random() * 100 + 'vh';
+                span.style.fontSize = Math.random() * 20 + 20 + 'px';
+                span.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(span);
+            }
+        }
+        createDecor();
+
+        let yesClickCount = 0;
+        const noMsgs = ["no naww hehe🥲", "no scene", "no chance saddd", "plzz no", "Uff Mahnoor!", "Nai ho sakta!"];
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.innerText = noMsgs[Math.floor(Math.random() * noMsgs.length)];
+        }
+
+        function handleYes() {
+            yesClickCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            
+            if(yesClickCount === 1) {
+                yesBtn.innerText = "really 🤭";
+                yesBtn.style.transform = "scale(1.8)";
+            } else if(yesClickCount === 2) {
+                yesBtn.innerText = "myy goodnessss...!!!! 💓";
+                yesBtn.style.transform = "scale(3)";
+            } else if(yesClickCount === 3) {
+                yesBtn.innerText = "YESSS! ❤️";
+                yesBtn.style.transform = "scale(5)";
+                yesBtn.style.padding = "40px 80px";
+            } else {
+                document.getElementById('page1').style.display = 'none';
+                document.getElementById('page2').style.display = 'block';
+                startLoopingWords();
+            }
+        }
+
+        function startLoopingWords() {
+            const words = ["I luv u", "Miss u", "Thank you", "Mi amor", "My Soulmate", "Mrs Shaheryar", "My Princess", "Sakoon"];
+            setInterval(() => {
+                const div = document.createElement('div');
+                div.className = 'floating-text';
+                div.innerText = words[Math.floor(Math.random() * words.length)];
+                div.style.left = Math.random() * 80 + 'vw';
+                div.style.top = '90vh';
+                div.style.fontSize = (Math.random() * 20 + 30) + 'px';
+                document.body.appendChild(div);
+                setTimeout(() => div.remove(), 4000);
+            }, 500);
+        }
+
+        const notes = [
+            `My Best Partner 🫀 My Last Breath 🖤\nI am very lucky to have you in my life, mrs shaheryar MAHNOOR. 🫀💯\n\nI will never leave your hand in any situation and expect same form u mi jawnnnn . 💕 INDEED You are the most special person to me.\n\nThank you for being with me. 💖😊`,
+            `My love, meri jaan, mujhe apse bepanah mohabbat hai, mrs shaheryar MAHNOOR. 💞\n\nAap ke baad ka jumla mujh se ada nahi hota. Aap ke baad ki soch mujh se sochi nahi jaati. Aap hamesha meri thi, meri hain, aur meri hi rahengi, Insha Allah. 🌹💖\n\nHum dono ke dil mein ek doosre ke liye aisi mohabbat ho, jo dekhne wale bhi dekh kar keh dein, "Kitna chaahte hain ek doosre ko." 🌷💫`,
+            `Mujhe yeh nahi pata ki zindagi kitni bari hai, Lekin jitni bhi bari hai, usme aap ki hi ahmiyat sab se bari hai, mrs shaheryar MAHNOOR. 🌟💖\n\nI can't afford to share you with anyone else. U sirf meri ho aur main sirf aapka. ❤️\n\nYou are my secret prayer between me and my Allah. 🌹🙏 To the woman who stole my heart 😋, mrs shaheryar MAHNOOR.\n\nur forever wala sir dard , ur MI AMOR 🫂💯🫀`
+        ];
+
+        function openGift(id) {
+            document.getElementById('modalContent').innerText = notes[id-1];
+            document.getElementById('giftModal').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('giftModal').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
